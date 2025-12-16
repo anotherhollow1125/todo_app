@@ -5,6 +5,7 @@ use sqlx::SqlitePool;
 mod end_points;
 mod errors;
 mod model;
+mod new_types;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -16,6 +17,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .route("/{id}", get(end_points::get_todo_item))
         .route("/{id}", post(end_points::update_todo_item))
         .route("/{id}", delete(end_points::delete_todo_item))
+        .route("/delete_all", delete(end_points::delete_all_todo_items))
         .with_state(pool);
 
     let listener = tokio::net::TcpListener::bind("127.0.0.1:3000").await?;
